@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Service Canada ROE .BLK XML W-2.0 Validator | ROESheet CA</title>
+  <meta name="description" content="Pre-flight Service Canada ROE Web .BLK XML W-2.0 files offline. Catch SIN Luhn, CRA RP BN, decimal B15A, B15B lookback &amp; 1-char B16 errors locally.">
+  <link rel="canonical" href="https://roe.deepfundai.com/roe-blk-xml-validator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Service Canada ROE .BLK XML W-2.0 Validator | ROESheet CA">
+  <meta property="og:description" content="Pre-flight Service Canada ROE Web .BLK XML W-2.0 files offline. Catch SIN Luhn, CRA RP BN, decimal B15A, B15B lookback &amp; 1-char B16 errors locally.">
+  <meta property="og:url" content="https://roe.deepfundai.com/roe-blk-xml-validator/">
+  <meta property="og:image" content="https://roe.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Service Canada ROE .BLK XML W-2.0 Validator | ROESheet CA">
+  <meta name="twitter:description" content="Pre-flight Service Canada ROE Web .BLK XML W-2.0 files offline. Catch SIN Luhn, CRA RP BN, decimal B15A, B15B lookback &amp; 1-char B16 errors locally.">
+  <meta name="twitter:image" content="https://roe.deepfundai.com/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ROESheet Local — Service Canada ROE .BLK XML W-2.0 Validator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side)",
+    "url": "https://roe.deepfundai.com/roe-blk-xml-validator/",
+    "image": "https://roe.deepfundai.com/og-cover.jpg",
+    "description": "Pre-flight Service Canada ROE Web .BLK XML W-2.0 files offline. Catch SIN Luhn, CRA RP BN, decimal B15A, B15B lookback & 1-char B16 errors locally.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b91c1c'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='900' font-size='22' fill='%23fff'%3EROE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles-base.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">ROE</span><span>ROESheet <span class="brand-sub">Local · W-2.0</span></span></a>
+      <div class="topbar-actions">
+        <span class="pill pill-ok pill-desktop">Zero SIN Upload · CSP connect-src none</span>
+        <a class="btn btn-primary" href="/">Open Workbench</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="seo-article card">
+      <h1>Offline Service Canada ROE Web <code>W-2.0</code> (.BLK XML) Pre-Flight Validator &amp; Splitter</h1>
+      <p>Service Canada ROE Web rejects entire bulk <code>.BLK</code> uploads when even one employee record contains a bad SIN Mod-10 check digit, a legacy 1-character paper reason code (like <code>A</code> instead of <code>A00</code>), decimal insurable hours in Block 15A, or a <code>B15B</code> total that does not match the official <code>B15C</code> lookback window. ROESheet Local catches every defect inside browser RAM and splits Clean vs. Rejected <code>.BLK</code> files before you log in to ROE Web.</p>
+      <div class="seo-cta">
+        <a class="btn btn-primary" href="/?sample=mixed">Try Mixed Defects Sample</a>
+        <a class="btn" href="/?sample=weekly53">Inspect 53-Period French ROE</a>
+      </div>
+      <h2>Top W-2.0 Appendix D Rejections Caught Locally</h2>
+      <ul>
+        <li><strong>Envelope &amp; Size Guard:</strong> Enforces <code>&lt;ROEHEADER FileVersion="W-2.0"&gt;</code>, 1–1,200 <code>&lt;ROE&gt;</code> records, UTF-8 byte ceiling of <code>1,048,576 B (1 MB)</code>, restricted UTF-8 characters, and <code>.BLK</code> extension warning.</li>
+        <li><strong>Identity &amp; CRA Payroll Identifiers:</strong> Verifies 15-character CRA BN (<code>^\d{9}RP\d{4}$</code>), 6-character Canadian Employer Postal Code (no spaces/hyphens), and 9-digit Canadian SIN Luhn Mod-10 (blocks <code>000000000</code> and <code>8xxxxxxxx</code>).</li>
+        <li><strong>Exact-Cent BigInt B15B Lookback Audit:</strong> Rejects decimal hours in <code>B15A</code> and checks <code>B15B === Sum(B15C[1..window])</code> using exact BigInt integer cents across all seven pay period schedules.</li>
+        <li><strong>Clean / Rejected Batch Splitting:</strong> Isolates valid records into a self-verified Clean <code>.BLK</code> (hard-blocked if 0 clean ROEs) alongside a UTF-8 BOM formula-safe Audit CSV.</li>
+      </ul>
+      <h2>Part of the Zero-Upload Canadian &amp; North American Payroll Suite</h2>
+      <p>Pair ROESheet Local with <a href="https://eft005.deepfundai.com/" rel="noopener">EFT005 Local (Payments Canada CPA Standard 005)</a> for complete zero-upload Canadian payroll compliance, plus <a href="https://efw2.deepfundai.com/" rel="noopener">EFW2Sheet</a>, <a href="https://aca.deepfundai.com/" rel="noopener">ACASheet</a>, and <a href="https://nacha.deepfundai.com/" rel="noopener">NACHASheet</a>.</p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/">ROESheet Workbench</a>
+        <a href="/csv-to-roe-blk-generator/">CSV to .BLK Generator</a>
+        <a href="/roe-block-15c-16-codes-guide/">B15C &amp; B16 Codes Guide</a>
+        <a href="/canada-offline-payroll-privacy/">Canada Offline Payroll Privacy</a>
+      </div>
+      <p>NOT affiliated with, endorsed by, or certified by Service Canada or ESDC. Reference PDF is for internal payroll audit &amp; employee review only — official ROEs must be submitted via Service Canada ROE Web. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

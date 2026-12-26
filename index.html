@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>ROESheet Local — Offline Service Canada ROE .BLK Toolkit</title>
+  <meta name="description" content="Validate, split, and build Service Canada ROE Web W-2.0 .BLK XML files offline in browser RAM. Check SIN Luhn, B15B/B15C math &amp; export vector PDF.">
+  <link rel="canonical" href="https://roe.deepfundai.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ROESheet Local — Offline Service Canada ROE .BLK Toolkit">
+  <meta property="og:description" content="Validate, split, and build Service Canada ROE Web W-2.0 .BLK XML files offline in browser RAM. Check SIN Luhn, B15B/B15C math &amp; export vector PDF.">
+  <meta property="og:url" content="https://roe.deepfundai.com/">
+  <meta property="og:image" content="https://roe.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ROESheet Local — Offline Service Canada ROE .BLK Toolkit">
+  <meta name="twitter:description" content="Validate, split, and build Service Canada ROE Web W-2.0 .BLK XML files offline in browser RAM. Check SIN Luhn, B15B/B15C math &amp; export vector PDF.">
+  <meta name="twitter:image" content="https://roe.deepfundai.com/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ROESheet Local",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side)",
+    "url": "https://roe.deepfundai.com/",
+    "image": "https://roe.deepfundai.com/og-cover.jpg",
+    "description": "Validate, split, and build Service Canada ROE Web W-2.0 .BLK XML files offline in browser RAM. Check SIN Luhn, B15B/B15C math & export vector PDF.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b91c1c'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='900' font-size='22' fill='%23fff'%3EROE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles-base.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/checkout-config.js"></script>
+  <script type="module" src="/src/app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">ROE</span><span>ROESheet <span class="brand-sub">Local · W-2.0</span></span></a>
+      <div class="topbar-actions">
+        <span class="pill pill-ok pill-desktop">Zero SIN Upload · CSP connect-src none</span>
+        <button id="openPricingBtn" type="button" class="btn">Pricing ($0 Preview)</button>
+        <button id="clearRamBtn" type="button" class="btn btn-danger">Clear RAM</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Service Canada ROE Web <code>W-2.0</code> (.BLK XML) Offline Pre-Flight Workbench</h1>
+        <p>Audit SIN Luhn, CRA 15-char <code>RP</code> BN, exact BigInt <code>B15B/B15C</code> lookback sums, split Clean vs. Rejected <code>.BLK</code> batches, generate from CSV, and render vector reference PDFs strictly inside browser RAM. <strong>NOT affiliated with, endorsed by, or certified by Service Canada or ESDC.</strong></p>
+      </div>
+      <span class="pill pill-warn">Free Preview · Planned $29 Solo / $59 Firm</span>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="ROESheet Workbench Tabs">
+      <button id="tabAuditBtn" type="button" class="tab-btn active" role="tab" aria-selected="true">1. .BLK Auditor &amp; Splitter</button>
+      <button id="tabBuilderBtn" type="button" class="tab-btn" role="tab" aria-selected="false">2. Form &amp; CSV Builder</button>
+      <button id="tabPdfBtn" type="button" class="tab-btn" role="tab" aria-selected="false">3. Vector Reference PDF</button>
+    </nav>
+
+    <section id="panelAudit" role="tabpanel" aria-labelledby="tabAuditBtn">
+      <div class="card">
+        <div class="card-head">
+          <h2>Tab 1 — ROE Web <code>W-2.0</code> .BLK Pre-Flight Auditor &amp; Splitter</h2>
+          <div class="toolbar">
+            <select id="sampleSelect" aria-label="Built-in ROE Sample">
+              <option value="clean">Sample 1: Clean Dual ROE (EN + FR)</option>
+              <option value="mixed">Sample 2: Mixed Defects (1 Clean / 1 Rejected)</option>
+              <option value="weekly53">Sample 3: 53-Period Weekly French ROE</option>
+            </select>
+            <button id="loadSampleBtn" type="button" class="btn">Load Sample</button>
+            <label class="btn file-label">Open .BLK / .XML<input id="blkFileInput" type="file" accept=".blk,.BLK,.xml,.XML,text/xml,application/xml" class="sr-only"></label>
+            <button id="validateBtn" type="button" class="btn btn-primary">Validate .BLK</button>
+          </div>
+        </div>
+
+        <label for="xmlInput" class="sr-only">Service Canada ROE W-2.0 XML Input</label>
+        <textarea id="xmlInput" class="code-box" spellcheck="false" placeholder="Paste Service Canada ROE Web W-2.0 .BLK XML here..."></textarea>
+
+        <div id="auditDirtyNotice" class="notice notice-warn mt-12" hidden>
+          Input modified — all .BLK, CSV, and PDF exports are locked until you click <strong>Validate .BLK</strong>.
+        </div>
+
+        <div class="toolbar mt-12">
+          <button id="dlCleanBlkBtn" type="button" class="btn btn-primary" disabled>Download Clean .BLK</button>
+          <button id="dlRejectedBlkBtn" type="button" class="btn" disabled>Download Rejected .BLK</button>
+          <button id="dlAuditCsvBtn" type="button" class="btn" disabled>Export Audit &amp; Pay-Period CSV</button>
+          <label class="check-inline"><input id="revealSinToggle" type="checkbox"><span>Reveal Full SIN</span></label>
+        </div>
+      </div>
+
+      <div id="auditStatusBanner" class="notice">Ready to validate.</div>
+      <div id="auditKpis" class="kpi-grid"></div>
+      <pre id="rawXmlStrip" class="raw-strip" hidden></pre>
+
+      <div class="card">
+        <div class="card-head"><h3>ROE Records Summary</h3></div>
+        <div class="table-wrap">
+          <table class="stack-mobile">
+            <thead>
+              <tr><th>ROE #</th><th>Status</th><th>Employee (B9)</th><th>B8 SIN</th><th>B6 / Periods</th><th class="num">B15B (CAD)</th><th>B16</th><th>PDF</th></tr>
+            </thead>
+            <tbody id="roesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Validation Issues (Click any row to inspect XML line)</h3></div>
+        <div class="table-wrap">
+          <table class="stack-mobile">
+            <thead>
+              <tr><th>Severity</th><th>ROE #</th><th>Block / Line</th><th>Rule Code</th><th>Message</th></tr>
+            </thead>
+            <tbody id="issuesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="panelBuilder" role="tabpanel" aria-labelledby="tabBuilderBtn" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Tab 2 — Structured Form &amp; Multi-Employee CSV → <code>W-2.0</code> .BLK Generator</h2>
+          <div class="toolbar">
+            <button id="generateBlkBtn" type="button" class="btn btn-primary">Generate W-2.0 .BLK</button>
+            <button id="dlBuiltBlkBtn" type="button" class="btn" disabled>Download .BLK</button>
+            <button id="sendBuiltToAuditBtn" type="button" class="btn" disabled>Send to Tab 1 Auditor</button>
+          </div>
+        </div>
+        <div id="builderDirtyNotice" class="notice notice-warn" hidden>
+          Form or CSV modified — click <strong>Generate W-2.0 .BLK</strong> to re-validate and unlock Download / Send to Tab 1.
+        </div>
+        <div id="builderStatusBox" class="notice">Zero silent fallback: blank required fields, bad SIN Luhn, bad CRA RP BN, decimal B15A, or mismatched B15B will block generation.</div>
+
+        <div class="form-grid">
+          <div class="field"><label for="f_lang">Language (E/F)</label><select id="f_lang"><option value="E">E — English</option><option value="F">F — French</option></select></div>
+          <div class="field"><label for="f_issue">Issue Mode (D/S)</label><select id="f_issue"><option value="D">D — Draft</option><option value="S">S — Submit</option></select></div>
+          <div class="field"><label for="f_b2">B2 Amended Serial (Optional)</label><input id="f_b2" type="text" placeholder="W12345678"></div>
+          <div class="field"><label for="f_b3">B3 Employer Ref (Optional)</label><input id="f_b3" type="text" placeholder="EMP-2026-001"></div>
+
+          <div class="field"><label for="f_b5">B5 CRA Payroll BN (15 chars) *</label><input id="f_b5" type="text" placeholder="123456789RP0001"></div>
+          <div class="field"><label for="f_b6">B6 Pay Period Type *</label><select id="f_b6"></select></div>
+          <div class="field"><label for="f_b7">B7 Employer Postal (6 chars) *</label><input id="f_b7" type="text" placeholder="M5V2T6"></div>
+          <div class="field"><label for="f_b8">B8 Employee SIN (9 digits Luhn) *</label><input id="f_b8" type="text" placeholder="046454286"></div>
+
+          <div class="field"><label for="f_fn">B9 First Name *</label><input id="f_fn" type="text"></div>
+          <div class="field"><label for="f_mn">B9 Middle Name</label><input id="f_mn" type="text"></div>
+          <div class="field"><label for="f_ln">B9 Last Name *</label><input id="f_ln" type="text"></div>
+          <div class="field"><label for="f_pc">B9 Employee Postal</label><input id="f_pc" type="text" placeholder="M5H3T9"></div>
+
+          <div class="field span-2"><label for="f_a1">B9 Address Line 1 *</label><input id="f_a1" type="text"></div>
+          <div class="field span-2"><label for="f_a3">B9 City / Province</label><input id="f_a3" type="text"></div>
+
+          <div class="field"><label for="f_b10">B10 First Day Worked *</label><input id="f_b10" type="text" placeholder="YYYY-MM-DD"></div>
+          <div class="field"><label for="f_b11">B11 Last Day Paid *</label><input id="f_b11" type="text" placeholder="YYYY-MM-DD"></div>
+          <div class="field"><label for="f_b12">B12 Final Period End *</label><input id="f_b12" type="text" placeholder="YYYY-MM-DD"></div>
+          <div class="field"><label for="f_b14_cd">B14 Expected Recall *</label><select id="f_b14_cd"><option value="N">N — Not returning</option><option value="U">U — Unknown</option><option value="Y">Y — Yes (Date required)</option></select></div>
+
+          <div class="field"><label for="f_b14_dt">B14 Recall Date (only if Y)</label><input id="f_b14_dt" type="text" placeholder="YYYY-MM-DD"></div>
+          <div class="field"><label for="f_b15a">B15A Insurable Hours (Integer) *</label><input id="f_b15a" type="text" placeholder="1820"></div>
+          <div class="field"><label for="f_b15b">B15B Total Insurable Earnings *</label><input id="f_b15b" type="text" placeholder="12800.00"></div>
+          <div class="field"><label for="f_b16_cd">B16 3-Char Reason Subcode *</label><select id="f_b16_cd"></select></div>
+
+          <div class="field"><label for="f_c_fn">B16 Contact First Name *</label><input id="f_c_fn" type="text"></div>
+          <div class="field"><label for="f_c_ln">B16 Contact Last Name *</label><input id="f_c_ln" type="text"></div>
+          <div class="field"><label for="f_c_ac">B16 Area Code (3 digits) *</label><input id="f_c_ac" type="text" placeholder="416"></div>
+          <div class="field"><label for="f_c_tel">B16 Telephone (7 digits) *</label><input id="f_c_tel" type="text" placeholder="5550148"></div>
+
+          <div class="field"><label for="f_b17a_cd">B17A Vacation Code (1-4)</label><select id="f_b17a_cd"><option value="">None</option><option value="1">1 — Included each pay</option><option value="2">2 — Paid no longer working</option><option value="3">3 — Vacation leave</option><option value="4">4 — Anniversary</option></select></div>
+          <div class="field"><label for="f_b17a_amt">B17A Vacation Pay (CAD)</label><input id="f_b17a_amt" type="text" placeholder="0.00"></div>
+          <div class="field"><label for="f_b17c_cd">B17C Other Monies Code</label><select id="f_b17c_cd"><option value="">None</option><option value="B11">B11 — Severance Pay</option><option value="B12">B12 — Retiring Allowance</option><option value="B15">B15 — Pay in Lieu of Notice</option><option value="B16">B16 — Bonus</option><option value="O00">O00 — Other</option></select></div>
+          <div class="field"><label for="f_b17c_amt">B17C Other Monies (CAD)</label><input id="f_b17c_amt" type="text" placeholder="0.00"></div>
+
+          <div class="field span-4"><label for="f_b18">B18 Comments (Max 400 chars · Required for K00–K17)</label><input id="f_b18" type="text"></div>
+        </div>
+
+        <div class="card-head mt-12">
+          <h3>B15C Insurable Earnings by Pay Period (PP 1 = Most Recent)</h3>
+          <div class="toolbar">
+            <button id="addPeriodBtn" type="button" class="btn">+ Add Period</button>
+            <button id="removePeriodBtn" type="button" class="btn">- Remove Last</button>
+            <button id="recalcB15bBtn" type="button" class="btn">Auto-Sum B15B Window</button>
+          </div>
+        </div>
+        <div id="builderPeriodsGrid" class="pp-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Multi-Employee CSV Batch Import → Multi-ROE <code>.BLK</code></h3>
+          <div class="toolbar">
+            <button id="loadSampleCsvBtn" type="button" class="btn">Load Sample CSV</button>
+            <label class="btn file-label">Open .CSV<input id="csvFileInput" type="file" accept=".csv,text/csv" class="sr-only"></label>
+            <button id="importCsvBatchBtn" type="button" class="btn btn-primary">Parse CSV Batch</button>
+          </div>
+        </div>
+        <label for="csvBatchInput" class="sr-only">Multi-Employee ROE CSV Input</label>
+        <textarea id="csvBatchInput" class="code-box" spellcheck="false" placeholder="Paste multi-employee CSV (b5,b6,b7,b8,fn,ln,a1,b10,b11,b12,b14_cd,b15a,b15c_periods,b16_cd,contact_fn,contact_ln,contact_ac,contact_tel,b18)..."></textarea>
+        <h3 class="mt-12">Generated <code>W-2.0</code> .BLK Output (Read-Only)</h3>
+        <textarea id="builderOutputXml" class="code-box" readonly placeholder="Validated W-2.0 .BLK XML appears here after clicking Generate W-2.0 .BLK..."></textarea>
+      </div>
+    </section>
+
+    <section id="panelPdf" role="tabpanel" aria-labelledby="tabPdfBtn" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>Tab 3 — Pure-Code Vector ROE-Compatible Reference PDF (US Letter)</h2>
+          <div class="toolbar">
+            <select id="pdfRoeSelect" aria-label="Select ROE Record for PDF"></select>
+            <label class="check-inline"><input id="pdfRevealSinToggle" type="checkbox"><span>Unmask Full SIN in PDF</span></label>
+            <button id="dlSinglePdfBtn" type="button" class="btn btn-primary" disabled>Download Selected ROE PDF</button>
+            <button id="dlBatchPdfBtn" type="button" class="btn" disabled>Download Full Batch PDF</button>
+          </div>
+        </div>
+        <div id="pdfMetaBanner" class="notice">Validate a .BLK file in Tab 1 to preview and export vector Reference PDF.</div>
+        <div id="pdfPreviewHost"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="pricingModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pricingModalTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="pricingModalTitle">ROESheet Local — Pricing &amp; Privacy</h2>
+        <button id="closePricingBtn" type="button" class="btn">Close (Esc)</button>
+      </div>
+      <div id="pricingModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/roe-blk-xml-validator/">.BLK XML Validator</a>
+        <a href="/csv-to-roe-blk-generator/">CSV to .BLK Generator</a>
+        <a href="/roe-block-15c-16-codes-guide/">B15C &amp; B16 Codes Guide</a>
+        <a href="/canada-offline-payroll-privacy/">Canada Offline Payroll Privacy</a>
+        <a href="https://eft005.deepfundai.com/" rel="noopener">EFT005 Local (Canada CPA 005)</a>
+        <a href="https://efw2.deepfundai.com/" rel="noopener">EFW2Sheet</a>
+        <a href="https://aca.deepfundai.com/" rel="noopener">ACASheet</a>
+        <a href="https://nacha.deepfundai.com/" rel="noopener">NACHASheet</a>
+      </div>
+      <p><strong>NOT affiliated with, endorsed by, or certified by Service Canada or ESDC (Employment and Social Development Canada).</strong> Reference PDF is for internal payroll audit &amp; employee review only — official ROEs must be submitted via Service Canada ROE Web. 100% client-side browser RAM (<code>CSP connect-src 'none'</code>, 0 SIN/PII upload). Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

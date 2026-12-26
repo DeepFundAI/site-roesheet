@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>ROE Block 15B/15C Lookback &amp; B16 Subcode Guide | ROESheet</title>
+  <meta name="description" content="Official Service Canada W-2.0 reference for Block 6 pay period limits, Block 15B/15C lookback windows (27/14/13/7) and 3-char Block 16 XML subcodes.">
+  <link rel="canonical" href="https://roe.deepfundai.com/roe-block-15c-16-codes-guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ROE Block 15B/15C Lookback &amp; B16 Subcode Guide | ROESheet">
+  <meta property="og:description" content="Official Service Canada W-2.0 reference for Block 6 pay period limits, Block 15B/15C lookback windows (27/14/13/7) and 3-char Block 16 XML subcodes.">
+  <meta property="og:url" content="https://roe.deepfundai.com/roe-block-15c-16-codes-guide/">
+  <meta property="og:image" content="https://roe.deepfundai.com/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ROE Block 15B/15C Lookback &amp; B16 Subcode Guide | ROESheet">
+  <meta name="twitter:description" content="Official Service Canada W-2.0 reference for Block 6 pay period limits, Block 15B/15C lookback windows (27/14/13/7) and 3-char Block 16 XML subcodes.">
+  <meta name="twitter:image" content="https://roe.deepfundai.com/og-cover.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ROESheet Local — ROE Block 15C & Block 16 Guide",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser (100% Client-Side)",
+    "url": "https://roe.deepfundai.com/roe-block-15c-16-codes-guide/",
+    "image": "https://roe.deepfundai.com/og-cover.jpg",
+    "description": "Official Service Canada W-2.0 reference for Block 6 pay period limits, Block 15B/15C lookback windows (27/14/13/7) and 3-char Block 16 XML subcodes.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b91c1c'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='900' font-size='22' fill='%23fff'%3EROE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles-base.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark">ROE</span><span>ROESheet <span class="brand-sub">Local · W-2.0</span></span></a>
+      <div class="topbar-actions">
+        <span class="pill pill-ok pill-desktop">Zero SIN Upload · CSP connect-src none</span>
+        <a class="btn btn-primary" href="/">Open Workbench</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="seo-article card">
+      <h1>Service Canada <code>W-2.0</code> Block 15B/15C Lookback Windows &amp; Block 16 XML Subcodes</h1>
+      <p>The two most frequent causes of ROE Web bulk rejection are mismatching <code>B15B</code> total insurable earnings against the official <code>B15C</code> lookback window and submitting 1-letter paper ROE reason codes in Block 16 XML.</p>
+      <h2>Block 6 Pay Period Limits &amp; Block 15B Lookback Window</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>B6 Code</th><th>Pay Period Type</th><th class="num">Max B15C Periods</th><th class="num">B15B Lookback Window</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">W</td><td>Weekly</td><td class="num">53</td><td class="num">First 27 periods</td></tr>
+            <tr><td class="mono">B</td><td>Bi-weekly</td><td class="num">27</td><td class="num">First 14 periods</td></tr>
+            <tr><td class="mono">S / E</td><td>Semi-monthly (Standard / Non-standard)</td><td class="num">25</td><td class="num">First 13 periods</td></tr>
+            <tr><td class="mono">M / O</td><td>Monthly (Standard / Non-standard)</td><td class="num">13</td><td class="num">First 7 periods</td></tr>
+            <tr><td class="mono">H</td><td>13 pay periods per year</td><td class="num">14</td><td class="num">First 7 periods</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Block 16 Three-Character XML Subcodes</h2>
+      <ul>
+        <li><strong>Always use 3 characters in XML:</strong> Replace paper codes <code>A</code> with <code>A00</code>/<code>A01</code>, <code>E</code> with <code>E00–E11</code>, <code>M</code> with <code>M00–M08</code>, and <code>K</code> with <code>K00–K17</code>.</li>
+        <li><strong>Mandatory Block 18 Comment:</strong> Any <code>K00–K17</code> ("Other") reason code requires a non-empty <code>&lt;B18&gt;</code> explanation (max 400 characters).</li>
+        <li><strong>Whole Hours Only in Block 15A:</strong> Service Canada <code>W-2.0</code> rejects decimal hours — round up/report integer hours from <code>0</code> to <code>9999</code>.</li>
+      </ul>
+      <div class="seo-cta">
+        <a class="btn btn-primary" href="/?sample=weekly53">Test 53-Period Weekly Lookback</a>
+        <a class="btn" href="/roe-blk-xml-validator/">Open .BLK Validator Guide</a>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/">ROESheet Workbench</a>
+        <a href="/roe-blk-xml-validator/">.BLK XML Validator</a>
+        <a href="/csv-to-roe-blk-generator/">CSV to .BLK Generator</a>
+        <a href="/canada-offline-payroll-privacy/">Canada Offline Payroll Privacy</a>
+      </div>
+      <p>NOT affiliated with, endorsed by, or certified by Service Canada or ESDC. Reference PDF is for internal payroll audit &amp; employee review only — official ROEs must be submitted via Service Canada ROE Web. Support: <a href="mailto:support@deepfundai.com">support@deepfundai.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
